@@ -48,10 +48,26 @@ https://github.com/pjuarezd/docs/blob/main/test-pool-expansion/pv.yaml
 kubectl apply -f pv.yaml
 ```
 
+## Install krew pluaing for minio
+
+If using a version of operator other than `latest` is recommended to download the corresponding kubectl-minio command line tool.
+
+For example, using v4.5.8 download from the releases page
+https://github.com/minio/operator/releases/tag/v4.5.8
+
+Otherwise, if using latest Operator version, just install it with krew
+
+```sh
+kubectl krew install minio
+```
+
 ## Create a tenant
 
 ```
+# Create the namespace
 kubectl create namespace minio-tenant-1
+
+# Create the tenant
 kubectl minio tenant create minio-tenant-1  \
   --servers                 6               \
   --volumes                 24              \
@@ -60,7 +76,6 @@ kubectl minio tenant create minio-tenant-1  \
   --namespace               minio-tenant-1  \
   --image minio:RELEASE.2023-01-20T02-05-44Z
 ```
-
 
 ## Update tenant minio image to desired
 
