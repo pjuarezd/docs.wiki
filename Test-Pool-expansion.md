@@ -24,6 +24,14 @@ kind create cluster --config kind-cluster.yaml
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
+## Install directpv
+
+```sh
+kubectl krew install directpv
+kubectl directpv install
+
+```
+
 ## Create a tenant
 
 ```
