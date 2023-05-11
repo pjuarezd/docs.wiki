@@ -40,13 +40,6 @@ kind create cluster --config kind-cluster.yaml
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
-## Install directpv
-
-```sh
-kubectl krew install directpv
-kubectl directpv install
-```
-
 ## Create the persistent volumes
 
 There is a file prepared for 12 nodes with 8 persistent volumes each in this example file
@@ -56,7 +49,7 @@ https://github.com/pjuarezd/docs/blob/main/test-pool-expansion/pv.yaml
 kubectl apply -f pv.yaml
 ```
 
-## Install krew pluaing for minio
+## Install krew pluging for minio
 
 If using a version of operator other than `latest` is recommended to download the corresponding kubectl-minio command line tool.
 
@@ -80,9 +73,9 @@ kubectl minio tenant create minio-tenant-1  \
   --servers                 6               \
   --volumes                 24              \
   --capacity                120Gi             \
-  --storage-class           directpv-min-io \
+  --storage-class           standard \
   --namespace               minio-tenant-1  \
-  --image minio:RELEASE.2023-01-20T02-05-44Z
+  --image minio/minio:RELEASE.2023-01-20T02-05-44Z
 ```
 
 ## Update tenant minio image to desired
