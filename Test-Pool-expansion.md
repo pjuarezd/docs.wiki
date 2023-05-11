@@ -190,6 +190,35 @@ minio-tenant-1-log-minio-tenant-1-log-0                 Bound     pvc-0d9eca1a-b
 minio-tenant-1-prometheus-minio-tenant-1-prometheus-0   Bound     pvc-74482188-b603-4ea0-bd30-319587d12f7b   5Gi          RWO            standard       62m
 ```
 
+Then we re-create the tenant
+
+```sh
+kubectl minio tenant create minio-tenant-1  \
+  --servers                 6               \
+  --volumes                 24              \
+  --capacity                120Gi             \
+  --storage-class           standard \
+  --namespace               minio-tenant-1  \
+  --image minio/minio:RELEASE.2023-01-20T02-05-44Z
+
+Tenant 'minio-tenant-1' created in 'minio-tenant-1' Namespace
+
+  Username: CSUGWK7FAC3X21VMY82I 
+  Password: yP5kxLr4p5ZCfqeAsFLKzdlRE0lJkRNungIkZ8kK 
+  Note: Copy the credentials to a secure location. MinIO will not display these again.
+
+APPLICATION	SERVICE NAME          	NAMESPACE     	SERVICE TYPE	SERVICE PORT 
+MinIO      	minio                 	minio-tenant-1	ClusterIP   	443         	
+Console    	minio-tenant-1-console	minio-tenant-1	ClusterIP   	9443        	
+```
+
+Give it a couple minutes to provision, and verify that the node 0 have not came up
+
+```sh
+kubectl get pod -ns minio-tenant-1
+```
+
+
 # Update tenant minio image to desired
 
 Apply the patch for example for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
