@@ -1,8 +1,10 @@
+# Pool expansion with one node down in pool 1
+
 ## Create a kind cluster
 
 In this case will create a `one` master, `12` nodes cluster
 
-Then we create the kind cluster, please notice how 8 dirs are mounted as a drive on each worker node, pointing to a dir in the host machine
+Then we create the kind cluster
 
 ```yaml
 #kind-cluster.yaml
@@ -212,12 +214,30 @@ MinIO      	minio                 	minio-tenant-1	ClusterIP   	443
 Console    	minio-tenant-1-console	minio-tenant-1	ClusterIP   	9443        	
 ```
 
-Give it a couple minutes to provision, and verify that the node 0 have not came up
+Give it a couple minutes to provision, and verify that the node 0 have't came up
 
 ```sh
-kubectl get pod -ns minio-tenant-1
+kubectl get pods -n minio-tenant-1
+NAME                                             READY   STATUS             RESTARTS      AGE
+minio-tenant-1-log-0                             1/1     Running            0             2m6s
+minio-tenant-1-log-search-api-7d7599f747-kmsn9   0/1     CrashLoopBackOff   4 (35s ago)   2m3s
+minio-tenant-1-prometheus-0                      2/2     Running            0             66s
+minio-tenant-1-ss-0-0                            0/1     Pending            0             2m7s
+minio-tenant-1-ss-0-1                            1/1     Running            0             2m7s
+minio-tenant-1-ss-0-2                            1/1     Running            0             2m7s
+minio-tenant-1-ss-0-3                            1/1     Running            0             2m7s
+minio-tenant-1-ss-0-4                            1/1     Running            0             2m7s
+minio-tenant-1-ss-0-5                            1/1     Running            0             2m7s
 ```
+If you check on the pod "describe", it will not be scheduled because the PV doesn't exists, message will say somenthing like this:
 
+```sh
+kubectl describe pod minio-tenant-1-ss-0-0 -n minio-tenant-1
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  3m3s  default-scheduler  0/13 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/13 nodes are available: 13 No preemption victims found for incoming pod..
+```
 
 # Update tenant minio image to desired
 
