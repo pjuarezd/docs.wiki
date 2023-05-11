@@ -1,4 +1,4 @@
-Create a kind cluster, will start with a 6 nodes cluster
+## Create a kind cluster
 
 ```yaml
 #kind-cluster.yaml
@@ -18,13 +18,14 @@ nodes:
 kind create cluster --config kind-cluster.yaml
 ```
 
-Install operator version desired
+## Install operator version desired
 
 ```sh
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
-Create a tenant
+## Create a tenant
+
 ```
 kubectl create namespace minio-tenant-1
 kubectl minio tenant create minio-tenant-1    \
@@ -33,4 +34,14 @@ kubectl minio tenant create minio-tenant-1    \
 		--capacity                5Gi \
 		--storage-class           standard \
 		--namespace               minio-tenant-1
+```
+
+
+## Update tenant minio image to desired
+
+Apply the patch for example for version `minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
+
+```sh
+kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
+-p='[{"op": "replace", "path": "/spec/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
 ```
