@@ -46,8 +46,8 @@ kubectl directpv install
 kubectl create namespace minio-tenant-1
 kubectl minio tenant create minio-tenant-1  \
   --servers                 6               \
-  --volumes                 24.             \
-  --capacity                5Gi             \
+  --volumes                 24              \
+  --capacity                120Gi             \
   --storage-class           directpv-min-io \
   --namespace               minio-tenant-1  \
   --image minio:RELEASE.2023-01-20T02-05-44Z
