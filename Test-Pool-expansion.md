@@ -37,7 +37,15 @@ kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```sh
 kubectl krew install directpv
 kubectl directpv install
+```
 
+## Create the persistent volumes
+
+There is a file prepared for 12 nodes with 8 persistent volumes each in this example file
+https://github.com/pjuarezd/docs/blob/main/test-pool-expansion/pv.yaml
+
+```sh
+kubectl apply -f pv.yaml
 ```
 
 ## Create a tenant
