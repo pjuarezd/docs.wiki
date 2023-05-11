@@ -40,7 +40,7 @@ kubectl minio tenant create minio-tenant-1    \
 
 ## Update tenant minio image to desired
 
-Apply the patch for example for version `minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
+Apply the patch for example for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
 
 ```sh
 kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
