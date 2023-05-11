@@ -34,9 +34,9 @@ kind create cluster --config kind-cluster.yaml
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
-## Install krew pluging for minio
+## Install krew plugin for minio
 
-If using a version of operator other than `latest` is recommended to download the corresponding kubectl-minio command line tool.
+If using a version of operator other than `latest` is highly recommended to download the corresponding kubectl-minio command line tool.
 
 For example, using v4.5.8 download from the releases page
 https://github.com/minio/operator/releases/tag/v4.5.8
