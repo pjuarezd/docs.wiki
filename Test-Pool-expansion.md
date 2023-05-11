@@ -2,6 +2,14 @@
 
 In this case will create a `one` master, `12` nodes cluster
 
+First, we will create a dir in the host machine for each drive to simulate, those be mounted in a kind cluster
+
+```sh
+mkdir -p -m777 /tmp/mounts/{1..12}-pv-{1..8}
+```
+
+Then we create the kind cluster, please notice how 8 dirs are mounted as a drive on each worker node, pointing to a dir in the host machine
+
 ```yaml
 #kind-cluster.yaml
 kind: Cluster
