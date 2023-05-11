@@ -239,6 +239,16 @@ Events:
   Warning  FailedScheduling  3m3s  default-scheduler  0/13 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/13 nodes are available: 13 No preemption victims found for incoming pod..
 ```
 
+# Test expansion failed
+
+Try to run an expansion
+
+```sh
+kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class drive --volumes 24 --capacity 120Gi
+
+Expanding Tenant 'minio-tenant-1/minio-tenant-1' from 120 GiB to 240 GiB
+```
+
 # Update tenant minio image to desired
 
 Apply the patch for example for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
