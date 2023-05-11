@@ -23,3 +23,14 @@ Install operator version desired
 ```sh
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
+
+Create a tenant
+```
+kubectl create namespace minio-tenant-1
+kubectl minio tenant create minio-tenant-1    \
+		--servers                 6   \
+		--volumes                 24   \
+		--capacity                5Gi \
+		--storage-class           standard \
+		--namespace               minio-tenant-1
+```
