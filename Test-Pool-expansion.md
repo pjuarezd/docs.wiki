@@ -2,12 +2,6 @@
 
 In this case will create a `one` master, `12` nodes cluster
 
-First, we will create a dir in the host machine for each drive to simulate, those be mounted in a kind cluster
-
-```sh
-mkdir -p -m777 /tmp/mounts/{1..12}-pv-{1..8}
-```
-
 Then we create the kind cluster, please notice how 8 dirs are mounted as a drive on each worker node, pointing to a dir in the host machine
 
 ```yaml
@@ -40,15 +34,6 @@ kind create cluster --config kind-cluster.yaml
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
-## Create the persistent volumes
-
-There is a file prepared for 12 nodes with 8 persistent volumes each in this example file
-https://github.com/pjuarezd/docs/blob/main/test-pool-expansion/pv.yaml
-
-```sh
-kubectl apply -f pv.yaml
-```
-
 ## Install krew pluging for minio
 
 If using a version of operator other than `latest` is recommended to download the corresponding kubectl-minio command line tool.
@@ -78,7 +63,134 @@ kubectl minio tenant create minio-tenant-1  \
   --image minio/minio:RELEASE.2023-01-20T02-05-44Z
 ```
 
-## Update tenant minio image to desired
+Now a tenant with 6 pods and each pod will have 4 drives assigned, we give it a moment to initialize.
+
+```sh
+mc admin info instance --insecure
+●  minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK
+   Pool: 1
+
+●  minio-tenant-1-ss-0-1.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-2.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-3.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-4.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-5.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 10 minutes 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+```
+
+# Simulate drive not available
+
+Now we do the trick, first we eliminate the tenant, this will remote the statefulset and the nodes, but will not remove the PersistenVolumeClaims
+
+```sh
+
+kubectl minio tenant delete -n minio-tenant-1 minio-tenant-1
+This will delete the Tenant minio-tenant-1 and ALL its data. Do you want to proceed: y
+Deleting MinIO Tenant:  minio-tenant-1
+Deleting MinIO Tenant Configuration Secret:  minio-tenant-1-env-configuration
+Deleting MinIO Tenant user:  minio-tenant-1-user-1
+```
+
+Second is to delete one of the PVC's and recreate it, but pointing to a non existing PersistentVolume, lets take for example `0-minio-tenant-1-ss-0-0`
+
+```yaml
+# pvc-0-0.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    v1.min.io/console: minio-tenant-1-console
+    v1.min.io/pool: ss-0
+    v1.min.io/tenant: minio-tenant-1
+  name: 0-minio-tenant-1-ss-0-0
+  namespace: minio-tenant-1
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard
+  volumeMode: Filesystem
+  volumeName: 1-pv-100
+```
+
+Here edited the `spec.volumeName` field to whatever that doesn't exist and re-create it.
+
+```sh
+kubectl delete pvc -n minio-tenant-1 0-minio-tenant-1-ss-0-0
+persistentvolumeclaim "0-minio-tenant-1-ss-0-0" deleted
+
+kubectk apply -f pvc-0-0.yaml
+persistentvolumeclaim/0-minio-tenant-1-ss-0-0 created
+```
+
+And then we verify that the PVC is in `pending` state and haven't been bound
+
+```sh
+kubectl get pvc -n minio-tenant-1                           
+NAME                                                    STATUS    VOLUME                                     CAPACITY     ACCESS MODES   STORAGECLASS   AGE
+0-minio-tenant-1-ss-0-0                                 Pending   1-pv-100                                   0                           drive          20s
+0-minio-tenant-1-ss-0-1                                 Bound     pvc-0fe33991-fa5a-4c52-a4d1-209a232c2154   5Gi          RWO            drive          65m
+0-minio-tenant-1-ss-0-2                                 Bound     pvc-de981283-0aec-4b6d-8e1c-f685c9459832   5Gi          RWO            drive          65m
+0-minio-tenant-1-ss-0-3                                 Bound     pvc-646d38f6-3eb9-4ac3-b155-b8e16ef98d0a   5Gi          RWO            drive          65m
+0-minio-tenant-1-ss-0-4                                 Bound     pvc-ae6123e8-7284-4b49-865d-9cdb7461588d   5Gi          RWO            drive          65m
+0-minio-tenant-1-ss-0-5                                 Bound     pvc-82a19316-d706-44b7-8c6e-4eb2216389fd   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-0                                 Bound     pvc-0d73bd55-ba71-490e-a5c5-cff1d745c23c   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-1                                 Bound     pvc-16d0a775-65ad-4e7a-a62e-d0f7ebe725db   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-2                                 Bound     pvc-5219912b-fb8e-42f9-8450-f21a7385f6b1   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-3                                 Bound     pvc-573f8b15-63d0-4b13-b8e5-b8eba37b98fc   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-4                                 Bound     pvc-4ddc0df2-9f52-4676-8244-17141c4a8b02   5Gi          RWO            drive          65m
+1-minio-tenant-1-ss-0-5                                 Bound     pvc-7ccd2599-85b1-48ee-b520-7b6203610350   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-0                                 Bound     pvc-21bd093b-ef66-4ae7-99f9-58baebb2c3b4   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-1                                 Bound     pvc-a637d7c1-83ea-468d-8633-f7553eaee4dd   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-2                                 Bound     pvc-ec429c63-8e40-4c77-a817-9a96a5b7ca6f   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-3                                 Bound     pvc-6ef5e53a-ad51-4cd5-816e-90fb09449463   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-4                                 Bound     pvc-9f1a7edf-dea0-4fdc-86b1-66640519f314   5Gi          RWO            drive          65m
+2-minio-tenant-1-ss-0-5                                 Bound     pvc-0321d813-7bb3-4703-b937-98d23ea16c66   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-0                                 Bound     pvc-e4eab57f-95f5-4c50-aaeb-0011b9065739   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-1                                 Bound     pvc-ddbc8260-1694-4add-a820-da3bd0994a90   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-2                                 Bound     pvc-7afd4f85-e814-441e-9e09-f10524edf6f0   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-3                                 Bound     pvc-731c8946-4cd1-4127-86ae-4e9f72d6cf9d   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-4                                 Bound     pvc-f740bfbf-6487-4560-b94c-3a688522252b   5Gi          RWO            drive          65m
+3-minio-tenant-1-ss-0-5                                 Bound     pvc-6dd9b5c1-4ee1-4f8d-8ec1-81a1d0c557fb   5Gi          RWO            drive          65m
+minio-tenant-1-log-minio-tenant-1-log-0                 Bound     pvc-0d9eca1a-b76b-43c9-9b47-9e05f7aa30ad   5368709120   RWO            standard       65m
+minio-tenant-1-prometheus-minio-tenant-1-prometheus-0   Bound     pvc-74482188-b603-4ea0-bd30-319587d12f7b   5Gi          RWO            standard       62m
+```
+
+# Update tenant minio image to desired
 
 Apply the patch for example for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
 
