@@ -33,7 +33,8 @@ kubectl minio tenant create minio-tenant-1    \
 		--volumes                 24   \
 		--capacity                5Gi \
 		--storage-class           standard \
-		--namespace               minio-tenant-1
+		--namespace               minio-tenant-1 \
+                --image minio:RELEASE.2023-01-20T02-05-44Z
 ```
 
 
