@@ -207,7 +207,7 @@ kubectl minio tenant create minio-tenant-1  \
   --capacity                120Gi             \
   --storage-class           standard \
   --namespace               minio-tenant-1  \
-  --image minio/minio:RELEASE.2023-01-20T02-05-44Z	
+  --image minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9	
 ```
 
 Give it a couple minutes to provision, and verify that the node `minio-tenant-1-ss-0-0` have't came up and is still in `Pending` state
@@ -340,20 +340,20 @@ Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85
 
 ```sh
 kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
--p='[{"op": "replace", "path": "/spec/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
+-p='[{"op": "replace", "path": "/spec/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9"}]'
 ```
 
 Althoug the tenant was updated with the right image, I had to go and edit the statefulsets manually.
 
 ```sh
 kubectl patch sts minio-tenant-1-ss-0 -n minio-tenant-1 --type=json \
--p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
+-p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9"}]'
 
 kubectl patch sts minio-tenant-1-ss-1 -n minio-tenant-1 --type=json \
--p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
+-p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9"}]'
 ```
 
-The reason is: because of the failed state of the pools, the Operator is not doing further modifications to the STS.
+The reason is: because of the failed state of the pools, the Operator is not doing further modifications to the Satefulset.
 
 # Verify expansion still fails
 
