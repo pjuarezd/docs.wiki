@@ -157,10 +157,10 @@ spec:
 
 ```sh
 kubectl delete pvc -n minio-tenant-1 0-minio-tenant-1-ss-0-0
-persistentvolumeclaim "0-minio-tenant-1-ss-0-0" deleted
+```
 
+```sh
 kubectk apply -f pvc-0-0.yaml
-persistentvolumeclaim/0-minio-tenant-1-ss-0-0 created
 ```
 
 And then we verify that the PVC is in `pending` state and haven't been bound
