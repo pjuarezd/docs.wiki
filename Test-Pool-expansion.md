@@ -336,7 +336,7 @@ mc: <ERROR> Unable to get service status. Server not initialized, please try aga
 
 # Verify expansion status
 
-After the Statefulset updates and the tenant pods restart with the new image get again the cluster state
+After a couple minutes the pool 1 and pool 2 will come up
 
 ```
 mc admin info kks --insecure
