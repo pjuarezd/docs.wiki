@@ -127,10 +127,6 @@ Now we do the trick, first we eliminate the tenant, this will remote the statefu
 ```sh
 
 kubectl minio tenant delete -n minio-tenant-1 minio-tenant-1
-This will delete the Tenant minio-tenant-1 and ALL its data. Do you want to proceed: y
-Deleting MinIO Tenant:  minio-tenant-1
-Deleting MinIO Tenant Configuration Secret:  minio-tenant-1-env-configuration
-Deleting MinIO Tenant user:  minio-tenant-1-user-1
 ```
 
 Second is to delete one of the PVC's and recreate it, but pointing to a non existing PersistentVolume, lets take for example `0-minio-tenant-1-ss-0-0`
