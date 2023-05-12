@@ -207,17 +207,7 @@ kubectl minio tenant create minio-tenant-1  \
   --capacity                120Gi             \
   --storage-class           standard \
   --namespace               minio-tenant-1  \
-  --image minio/minio:RELEASE.2023-01-20T02-05-44Z
-
-Tenant 'minio-tenant-1' created in 'minio-tenant-1' Namespace
-
-  Username: CSUGWK7FAC3X21VMY82I 
-  Password: yP5kxLr4p5ZCfqeAsFLKzdlRE0lJkRNungIkZ8kK 
-  Note: Copy the credentials to a secure location. MinIO will not display these again.
-
-APPLICATION	SERVICE NAME          	NAMESPACE     	SERVICE TYPE	SERVICE PORT 
-MinIO      	minio                 	minio-tenant-1	ClusterIP   	443         	
-Console    	minio-tenant-1-console	minio-tenant-1	ClusterIP   	9443        	
+  --image minio/minio:RELEASE.2023-01-20T02-05-44Z	
 ```
 
 Give it a couple minutes to provision, and verify that the node `minio-tenant-1-ss-0-0` have't came up and is still in `Pending` state
