@@ -297,7 +297,7 @@ Pools:
 Try to run an pool expansion
 
 ```sh
-kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class drive --volumes 24 --capacity 120Gi
+kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class standard --volumes 24 --capacity 120Gi
 ```
 
 # Update tenant minio image to desired
