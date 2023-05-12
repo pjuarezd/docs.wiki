@@ -378,7 +378,15 @@ And second pool nodes are going to stay the same, not being able to reach the no
 Error: lookup minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local on 10.96.0.10:53: no such host (*net.DNSError)
 ```
 
-After about 10 minutes nodes in second pool will initiate to join the pool
+## After about 10 minutes 
+
+nodes in first pool will start admiting second pool
+
+```
+
+```
+
+nodes in second pool will initiate to join the pool
 
 ```
 Waiting for the first server to format the drives (elapsed 3m1s)
