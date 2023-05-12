@@ -198,7 +198,7 @@ minio-tenant-1-log-minio-tenant-1-log-0                 Bound     pvc-0d9eca1a-b
 minio-tenant-1-prometheus-minio-tenant-1-prometheus-0   Bound     pvc-74482188-b603-4ea0-bd30-319587d12f7b   5Gi          RWO            standard       62m
 ```
 
-Then we re-create the tenant
+Then we re-create the tenant, now with the patched image `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9`
 
 ```sh
 kubectl minio tenant create minio-tenant-1  \
