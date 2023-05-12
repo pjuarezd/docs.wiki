@@ -344,9 +344,23 @@ mc: <ERROR> Unable to get service status. Get "https://localhost:9000/minio/admi
 
 # Update tenant minio image to patched
 
-Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
+Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918` to the tenant.
 
 ```sh
 kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
 -p='[{"op": "replace", "path": "/spec/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
 ```
+
+Althoug the tenant was updated with the right image, I had to go and edit the statefulsets manually.
+
+```sh
+kubectl patch sts minio-tenant-1-ss-0 -n minio-tenant-1 --type=json \
+-p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
+
+kubectl patch sts minio-tenant-1-ss-1 -n minio-tenant-1 --type=json \
+-p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918"}]'
+```
+
+The reason is: because of the failed state of the pools, the Operator is not doing further modifications to the STS.
+
+
