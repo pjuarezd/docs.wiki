@@ -244,6 +244,54 @@ Events:
   Warning  FailedScheduling  3m3s  default-scheduler  0/13 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/13 nodes are available: 13 No preemption victims found for incoming pod..
 ```
 
+and node `0` is offline
+
+```sh
+mc admin info kks --insecure
+●  minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: offline
+   Drives: 0/4 OK 
+
+●  minio-tenant-1-ss-0-1.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 1 minute 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-2.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 1 minute 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-3.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 1 minute 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-4.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 1 minute 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+●  minio-tenant-1-ss-0-5.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
+   Uptime: 1 minute 
+   Version: 2023-01-20T02:05:44Z
+   Network: 5/6 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+Pools:
+   1st, Erasure sets: 2, Drives per erasure set: 12
+
+1 node offline, 20 drives online, 4 drives offline
+```
 # Test expansion failed
 
 Try to run an expansion
