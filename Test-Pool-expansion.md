@@ -335,6 +335,13 @@ Error: Read failed. Insufficient number of drives online (*errors.errorString)
 Waiting for a minimum of 12 drives to come online (elapsed 8m0s)
 ```
 
+And minio service will be down
+
+```sh
+mc admin info kks --insecure
+mc: <ERROR> Unable to get service status. Get "https://localhost:9000/minio/admin/v3/info": dial tcp [::1]:9000: connect: connection refused.
+```
+
 # Update tenant minio image to patched
 
 Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
