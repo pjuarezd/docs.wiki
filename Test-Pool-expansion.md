@@ -355,4 +355,37 @@ kubectl patch sts minio-tenant-1-ss-1 -n minio-tenant-1 --type=json \
 
 The reason is: because of the failed state of the pools, the Operator is not doing further modifications to the STS.
 
+# Verify expansion succeed
 
+After the Statefulset updates and the tenant pods restart with the new image the first pool pods are going to keep waiting for the node 0 to come up for a few minutes
+
+```
+kubectl logs minio-tenant-1-ss-0-1 -n minio-tenant-1 | tail
+Time: 02:19:41 UTC 05/12/2023
+Error: Read failed. Insufficient number of drives online (*errors.errorString)
+       6: internal/logger/logger.go:258:logger.LogIf()
+       5: cmd/prepare-storage.go:251:cmd.connectLoadInitFormats()
+       4: cmd/prepare-storage.go:311:cmd.waitForFormatErasure()
+       3: cmd/erasure-server-pool.go:107:cmd.newErasureServerPools()
+       2: cmd/server-main.go:771:cmd.newObjectLayer()
+       1: cmd/server-main.go:604:cmd.serverMain()
+Waiting for a minimum of 12 drives to come online (elapsed 2m16s)
+```
+
+And second pool nodes are going to stay the same, not being able to reach the node `0-0`
+
+```
+Error: lookup minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local on 10.96.0.10:53: no such host (*net.DNSError)
+```
+
+After about 10 minutes nodes in second pool will initiate to join the pool
+
+```
+Waiting for the first server to format the drives (elapsed 3m1s)
+
+Waiting for the first server to format the drives (elapsed 3m1s)
+
+Waiting for the first server to format the drives (elapsed 3m2s)
+```
+
+But server doesn't come up
