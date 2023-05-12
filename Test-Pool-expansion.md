@@ -292,7 +292,7 @@ Try to run an pool expansion
 kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class standard --volumes 24 --capacity 120Gi
 ```
 
-On some of the pods of the new pool will see the error message indicating that the node `minio-tenant-1-ss-0-0` is not available
+On some of the pods of the new pool will see the error message indicating that the node `minio-tenant-1-ss-0-4` is not available
 
 ```
 kubectl logs -n minio-tenant-1 minio-tenant-1-ss-1-5 
