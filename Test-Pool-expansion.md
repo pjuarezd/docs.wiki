@@ -218,7 +218,7 @@ MinIO      	minio                 	minio-tenant-1	ClusterIP   	443
 Console    	minio-tenant-1-console	minio-tenant-1	ClusterIP   	9443        	
 ```
 
-Give it a couple minutes to provision, and verify that the node 0 have't came up
+Give it a couple minutes to provision, and verify that the node `minio-tenant-1-ss-0-0` have't came up and is still in `Pending` state
 
 ```sh
 kubectl get pods -n minio-tenant-1
@@ -233,7 +233,8 @@ minio-tenant-1-ss-0-3                            1/1     Running            0   
 minio-tenant-1-ss-0-4                            1/1     Running            0             2m7s
 minio-tenant-1-ss-0-5                            1/1     Running            0             2m7s
 ```
-If you check on the pod "describe", it will not be scheduled because the PV doesn't exists, message will say somenthing like this:
+
+If you "describe" the pod, it will not be scheduled because the PV doesn't exists, message will say somenthing like this:
 
 ```sh
 kubectl describe pod minio-tenant-1-ss-0-0 -n minio-tenant-1
