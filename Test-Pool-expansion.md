@@ -383,6 +383,17 @@ Error: lookup minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster
 nodes in first pool will start admiting second pool
 
 ```
+k logs -n minio-tenant-1 minio-tenant-1-ss-0-1 | tail
+Client 'https://minio-tenant-1-ss-1-4.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 9m23.838391206s
+Client 'https://minio-tenant-1-ss-1-3.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 7m8.339836713s
+Client 'https://minio-tenant-1-ss-1-5.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export3/v49' re-connected in 9m59.140653749s
+Client 'https://minio-tenant-1-ss-1-4.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export1/v49' re-connected in 9m22.973682663s
+Client 'https://minio-tenant-1-ss-1-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 9m47.357015577s
+Client 'https://minio-tenant-1-ss-1-5.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 9m54.344705122s
+Client 'https://minio-tenant-1-ss-1-3.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export3/v49' re-connected in 9m29.292418291s
+Client 'https://minio-tenant-1-ss-1-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export3/v49' re-connected in 5m32.370157834s
+Client 'https://minio-tenant-1-ss-1-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 6m44.136124882s
+Client 'https://minio-tenant-1-ss-1-1.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000/minio/storage/export2/v49' re-connected in 2m58.445137249s
 
 ```
 
