@@ -300,9 +300,44 @@ Try to run an pool expansion
 kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class standard --volumes 24 --capacity 120Gi
 ```
 
-# Update tenant minio image to desired
+On some of the pods of the new pool will see the error message indicating that the node `minio-tenant-1-ss-0-0` is not available
 
-Apply the patch for example for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
+```
+kubectl logs -n minio-tenant-1 minio-tenant-1-ss-1-5 
+
+API: SYSTEM()
+Time: 00:39:38 UTC 05/12/2023
+Error: lookup minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local on 10.96.0.10:53: no such host (*net.DNSError)
+       host="minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local"
+       9: internal/logger/logger.go:258:logger.LogIf()
+       8: internal/logger/logonce.go:104:logger.(*logOnceType).logOnceIf()
+       7: internal/logger/logonce.go:135:logger.LogOnceIf()
+       6: cmd/endpoint.go:429:cmd.hostResolveToLocalhost()
+       5: cmd/endpoint.go:476:cmd.Endpoints.UpdateIsLocal()
+       4: cmd/endpoint.go:674:cmd.CreateEndpoints()
+       3: cmd/endpoint-ellipses.go:383:cmd.createServerEndpoints()
+       2: cmd/server-main.go:220:cmd.serverHandleCmdArgs()
+       1: cmd/server-main.go:524:cmd.serverMain()
+```
+
+On any of the pods of the first pool will see that minio complain on non enougj drives available
+
+```
+kubectl logs -n minio-tenant-1 minio-tenant-1-ss-0-1 | tail   
+Time: 00:48:30 UTC 05/12/2023
+Error: Read failed. Insufficient number of drives online (*errors.errorString)
+       6: internal/logger/logger.go:258:logger.LogIf()
+       5: cmd/prepare-storage.go:251:cmd.connectLoadInitFormats()
+       4: cmd/prepare-storage.go:311:cmd.waitForFormatErasure()
+       3: cmd/erasure-server-pool.go:107:cmd.newErasureServerPools()
+       2: cmd/server-main.go:771:cmd.newObjectLayer()
+       1: cmd/server-main.go:604:cmd.serverMain()
+Waiting for a minimum of 12 drives to come online (elapsed 8m0s)
+```
+
+# Update tenant minio image to patched
+
+Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918`
 
 ```sh
 kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
