@@ -131,6 +131,8 @@ kubectl minio tenant delete -n minio-tenant-1 minio-tenant-1
 
 Second is to delete one of the PVC's and recreate it, but pointing to a non existing PersistentVolume, lets take for example `0-minio-tenant-1-ss-0-0`
 
+Here is the PVC yaml with an edited `spec.volumeName` field to whatever that doesn't exist.
+
 ```yaml
 # pvc-0-0.yaml
 apiVersion: v1
@@ -150,10 +152,8 @@ spec:
       storage: 5Gi
   storageClassName: standard
   volumeMode: Filesystem
-  volumeName: 1-pv-100
+  volumeName: nonexisting-volume
 ```
-
-Here edited the `spec.volumeName` field to whatever that doesn't exist and re-create it.
 
 ```sh
 kubectl delete pvc -n minio-tenant-1 0-minio-tenant-1-ss-0-0
