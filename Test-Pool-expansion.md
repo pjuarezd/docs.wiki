@@ -76,7 +76,9 @@ kubectl minio tenant create minio-tenant-1  \
 Now a tenant with 6 pods and each pod will have 4 drives assigned, we give it a moment to initialize.
 
 ```sh
-mc admin info instance --insecure
+kubectl port-forward service/minio -n minio-tenant-1 9000:443
+mc alias set kks https://localhost:9000 key secret --insecure
+mc admin info kks --insecure
 ●  minio-tenant-1-ss-0-0.minio-tenant-1-hl.minio-tenant-1.svc.cluster.local:9000
    Uptime: 10 minutes
    Version: 2023-01-20T02:05:44Z
