@@ -355,7 +355,7 @@ kubectl patch sts minio-tenant-1-ss-1 -n minio-tenant-1 --type=json \
 
 The reason is: because of the failed state of the pools, the Operator is not doing further modifications to the STS.
 
-# Verify expansion succeed
+# Verify expansion still fails
 
 After the Statefulset updates and the tenant pods restart with the new image the first pool pods are going to keep waiting for the node 0 to come up for a few minutes
 
@@ -388,4 +388,4 @@ Waiting for the first server to format the drives (elapsed 3m1s)
 Waiting for the first server to format the drives (elapsed 3m2s)
 ```
 
-But server doesn't come up
+But pools doesn't come up, they stay in that state
