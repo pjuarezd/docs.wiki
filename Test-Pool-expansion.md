@@ -131,12 +131,12 @@ Now we do the trick, first we eliminate the tenant, this will remote the statefu
 kubectl minio tenant delete -n minio-tenant-1 minio-tenant-1
 ```
 
-Second is to delete one of the PVC's and recreate it, but pointing to a non existing PersistentVolume, lets take for example `0-minio-tenant-1-ss-0-0`
+Second is to delete one of the PVC's and recreate it, but pointing to a non existing PersistentVolume, lets take for example `3-minio-tenant-1-ss-0-4`
 
 Here is the PVC yaml with an edited `spec.volumeName` field to whatever that doesn't exist.
 
 ```yaml
-# pvc-0-0.yaml
+# pvc-0-4.yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -144,7 +144,7 @@ metadata:
     v1.min.io/console: minio-tenant-1-console
     v1.min.io/pool: ss-0
     v1.min.io/tenant: minio-tenant-1
-  name: 0-minio-tenant-1-ss-0-0
+  name: 3-minio-tenant-1-ss-0-4
   namespace: minio-tenant-1
 spec:
   accessModes:
@@ -158,11 +158,11 @@ spec:
 ```
 
 ```sh
-kubectl delete pvc -n minio-tenant-1 0-minio-tenant-1-ss-0-0
+kubectl delete pvc -n minio-tenant-1 3-minio-tenant-1-ss-0-4
 ```
 
 ```sh
-kubectk apply -f pvc-0-0.yaml
+kubectk apply -f pvc-0-4.yaml
 ```
 
 And then we verify that the PVC is in `pending` state and haven't been bound
