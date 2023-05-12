@@ -30,23 +30,31 @@ nodes:
 kind create cluster --config kind-cluster.yaml
 ```
 
+## Install krew plugin for minio
+
+If using a version of operator other than `latest` is highly recommended to download the corresponding kubectl-minio command line tool version
+
+For example, using v4.5.8 download from the releases page https://github.com/minio/operator/releases/tag/v4.5.8
+
+Otherwise, if using latest Operator version, just install it with krew
+
+```sh
+kubectl krew install minio
+```
+
+I will be using v4.5.8, it is installed by copying the binary to `/Users/pedro/.krew/bin/kubectl-minio`
+
+
 ## Install operator version desired
 
 ```sh
 kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
-## Install krew plugin for minio
-
-If using a version of operator other than `latest` is highly recommended to download the corresponding kubectl-minio command line tool.
-
-For example, using v4.5.8 download from the releases page
-https://github.com/minio/operator/releases/tag/v4.5.8
-
-Otherwise, if using latest Operator version, just install it with krew
+Or with krew plugin
 
 ```sh
-kubectl krew install minio
+krew minio init
 ```
 
 ## Create a tenant
