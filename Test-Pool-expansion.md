@@ -168,7 +168,7 @@ And then we verify that the PVC is in `pending` state and haven't been bound
 ```sh
 kubectl get pvc -n minio-tenant-1                           
 NAME                                                    STATUS    VOLUME                                     CAPACITY     ACCESS MODES   STORAGECLASS   AGE
-0-minio-tenant-1-ss-0-0                                 Pending   1-pv-100                                   0                           drive          20s
+0-minio-tenant-1-ss-0-0                                 Pending   nonexisting-volume                         0                           drive          20s
 0-minio-tenant-1-ss-0-1                                 Bound     pvc-0fe33991-fa5a-4c52-a4d1-209a232c2154   5Gi          RWO            drive          65m
 0-minio-tenant-1-ss-0-2                                 Bound     pvc-de981283-0aec-4b6d-8e1c-f685c9459832   5Gi          RWO            drive          65m
 0-minio-tenant-1-ss-0-3                                 Bound     pvc-646d38f6-3eb9-4ac3-b155-b8e16ef98d0a   5Gi          RWO            drive          65m
