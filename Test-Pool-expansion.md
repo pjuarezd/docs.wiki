@@ -336,7 +336,7 @@ mc: <ERROR> Unable to get service status. Get "https://localhost:9000/minio/admi
 
 # Update tenant minio image to patched
 
-Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.e85254918` to the tenant.
+Apply the patch for version `minio/minio:RELEASE.2023-01-20T02-05-44Z.hotfix.cca349fb9` to the tenant.
 
 ```sh
 kubectl patch tenant minio-tenant-1 -n minio-tenant-1 --type=json \
