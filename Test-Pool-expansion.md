@@ -294,12 +294,10 @@ Pools:
 ```
 # Test expansion failed
 
-Try to run an expansion
+Try to run an pool expansion
 
 ```sh
 kubectl minio tenant expand minio-tenant-1 -n minio-tenant-1 --servers 6 --storage-class drive --volumes 24 --capacity 120Gi
-
-Expanding Tenant 'minio-tenant-1/minio-tenant-1' from 120 GiB to 240 GiB
 ```
 
 # Update tenant minio image to desired
